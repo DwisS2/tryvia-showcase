@@ -1,33 +1,31 @@
 # Tryvia
 
-An independent exam preparation product I’m building for students and job seekers in Indonesia. **Currently in pre-launch.**
+I’m building Tryvia from the ground up for students and job seekers preparing for exams in Indonesia. **The product is in pre-launch.**
 
-[Explore Tryvia](https://tryvia-beta.vercel.app/) · [Watch the sample question walkthrough](./assets/tryvia-demo.mp4)
+[Try the preview](https://tryvia-beta.vercel.app/) · [Sample question demo (MP4)](./assets/tryvia-demo.mp4)
 
-[![The Tryvia landing page with a floating island and an option to try one question](./assets/tryvia.jpg)](https://tryvia-beta.vercel.app/)
+[![Tryvia’s illustrated exam paths and the option to try a sample question](./assets/tryvia.jpg)](https://tryvia-beta.vercel.app/)
 
-## Try a question before signing up
+## Let learners try a question first
 
-A learner arriving at Tryvia has two immediate questions. Does it cover my exam? What will practice feel like?
+Is my exam covered? What does practice feel like? I wanted learners to be able to answer both questions before sharing an email address.
 
-I built the preview around four floating islands. Each introduces a different path, from university entrance exams to civil service selection. The **Coba satu soal** link takes visitors to a sample question without requiring an email address.
+I designed the preview around four exam tracks. Each has its own illustrated island. **Coba satu soal** opens a sample exercise without registration. I used JavaScript and CSS for the moving scenery and kept the controls usable when motion is paused.
 
-## What I built
+## When a signup times out
 
-- **Interactive artwork.** JavaScript and CSS coordinate the scenery. Visitors can pause motion and still use the page.
-- **Practice preview.** A sample question shows the exercise format before a learner requests early access.
-- **Early access.** The form and the server endpoint share validation rules for the selected exam, email and consent. Registration tests cover invalid requests and duplicate submissions.
+A connection can drop after the server saves a registration but before the browser receives confirmation. Telling someone their request failed would be a guess.
 
-## When a request times out
+I treat that outcome as uncertain. If the learner tries again, the registration flow checks for an existing entry. Keeping the exercise separate from registration also means a signup problem doesn’t block the sample question.
 
-A learner can lose the connection just after a registration is saved. A generic error encourages them to submit again. I designed the registration flow to distinguish an uncertain result from a confirmed failure and to check for an existing registration on retry.
+## What I test
 
-I keep the exercise and the illustrated navigation separate from the registration endpoint. That lets a visitor explore before sharing any personal information. The cost is keeping the browser and server in agreement about exam choices and consent.
+The browser checks the exam choice, email, and consent so learners can correct mistakes immediately. The server enforces the same rules. Keeping both sides in sync is the maintenance cost.
 
-The test suite includes simulated timeouts, retries and invalid consent. Separate browser checks cover the registration interface. For the visual layer, try the question link with motion paused and on a narrow screen.
+I test invalid requests, missing consent, simulated timeouts, and duplicate submissions. Separate browser checks cover the signup interface.
 
-## What the demo covers
+The silent walkthrough stops at the sample question. The full exam platform is still in development.
 
-The silent recording moves from the landing screen to the sample exercise. It stops before any registration. The complete exam platform is still in development.
+---
 
-This is a product walkthrough. The implementation, original artwork files and registration data remain private.
+This showcase covers the public preview. The implementation, original artwork files, and registration data remain private.
